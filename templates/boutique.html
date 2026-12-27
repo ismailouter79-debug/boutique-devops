@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soldes Flash</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #1B1F8A; color: #fff; max-width: 800px; margin: auto; padding: 24px; }
+    h1 { color: #FFD60A; font-size: 2.5rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; color: #10124A; }
+    th, td { padding: 12px; text-align: left; border-bottom: 1px solid #D5D7F0; }
+  </style>
+</head>
+<body>
+  <h1>SOLDES FLASH : -{{ remise }}% SUR TOUS LES PRODUITS !</h1>
+  <table>
+    <tr><th>Produit</th><th>Ancien prix</th><th>Nouveau prix</th></tr>
+    {% for p in produits %}
+    <tr><td>{{ p.nom }}</td><td><s>{{ p.prix }} DH</s></td><td><strong>{{ p.solde }} DH</strong></td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
